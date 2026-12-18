@@ -107,7 +107,8 @@ export function generateMealPlan(
     });
 
     scored.sort((a, b) => a.score - b.score);
-    const best = scored[0].meal;
+    const best = scored[0]?.meal;
+    if (!best) continue;
 
     result.push({ slot, meal: best });
     usedMealIds.add(best.id);

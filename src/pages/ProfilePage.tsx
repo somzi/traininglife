@@ -29,7 +29,7 @@ function getWeekRange(weeksAgo: number) {
   startOfThisWeek.setDate(now.getDate() - dayOfWeek - weeksAgo * 7);
   const endOfWeek = new Date(startOfThisWeek);
   endOfWeek.setDate(startOfThisWeek.getDate() + 6);
-  const fmt = (d: Date) => d.toISOString().split('T')[0];
+  const fmt = (d: Date) => d.toISOString().slice(0, 10);
   return { start: fmt(startOfThisWeek), end: fmt(endOfWeek) };
 }
 
@@ -155,7 +155,7 @@ const ProfilePage = ({ userName, profile, weightHistory, exerciseLogs, onAddWeig
             type="number"
             value={newWeight}
             onChange={e => setNewWeight(e.target.value)}
-            className="flex-1 h-12 rounded-xl bg-muted px-4 text-sm font-display font-semibold outline-none focus:ring-2 focus:ring-primary transition-all"
+            className="flex-1 h-12 rounded-xl bg-muted px-4 text-sm font-display font-semibold outline-hidden focus:ring-2 focus:ring-primary transition-all"
             placeholder="Weight (kg)"
           />
           <button

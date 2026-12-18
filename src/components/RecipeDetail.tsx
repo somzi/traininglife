@@ -16,7 +16,7 @@ const RecipeDetail = ({ meal, onClose }: RecipeDetailProps) => {
   const totalMacroG = meal.protein + meal.carbs + meal.fats;
 
   return (
-    <div className="fixed inset-0 z-50 bg-background/95 backdrop-blur-sm overflow-y-auto animate-slide-up">
+    <div className="fixed inset-0 z-50 bg-background/95 backdrop-blur-xs overflow-y-auto animate-slide-up">
       <div className="max-w-lg mx-auto px-5 pt-6 pb-24">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">

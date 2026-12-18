@@ -26,17 +26,17 @@ const HomePage = ({ userName, profile, selectedDate, onSelectDate, dayLog, calor
   const weekData = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(today);
     d.setDate(d.getDate() - (6 - i));
-    const dateStr = d.toISOString().split('T')[0];
+    const dateStr = d.toISOString().slice(0, 10);
     const dayName = d.toLocaleDateString('en', { weekday: 'short' });
     const entry = calorieHistory.find(h => h.date === dateStr);
-    const isToday = dateStr === today.toISOString().split('T')[0];
+    const isToday = dateStr === today.toISOString().slice(0, 10);
     return { day: dayName, calories: isToday ? dayLog.calories : (entry?.calories || 0), target: macros.calories };
   });
 
   const streak = (() => {
     let count = 0;
     for (let i = calorieHistory.length - 1; i >= 0; i--) {
-      if (calorieHistory[i].calories > 0) count++;
+      if ((calorieHistory[i]?.calories ?? 0) > 0) count++;
       else break;
     }
     if (dayLog.calories > 0) count++;

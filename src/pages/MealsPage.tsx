@@ -237,7 +237,7 @@ const MealsPage = ({ profile, selectedDate, onSelectDate, dayLog, onAddMeal, onU
         {/* Search */}
         <div className="relative mb-4">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search meals..." className="w-full h-12 rounded-2xl bg-muted pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-primary transition-all" />
+          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search meals..." className="w-full h-12 rounded-2xl bg-muted pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-hidden focus:ring-2 focus:ring-primary transition-all" />
         </div>
 
         {/* Category Tabs */}
@@ -300,7 +300,7 @@ const MealsPage = ({ profile, selectedDate, onSelectDate, dayLog, onAddMeal, onU
             {(['calories', 'protein', 'carbs', 'fats'] as const).map(field => (
               <div key={field}>
                 <label className="text-xs text-muted-foreground capitalize mb-1 block">{field} {field !== 'calories' ? '(g)' : '(kcal)'}</label>
-                <input type="number" value={editValues[field]} onChange={e => setEditValues(prev => ({ ...prev, [field]: Number(e.target.value) }))} className="w-full h-11 rounded-xl bg-muted px-4 text-sm font-display outline-none focus:ring-2 focus:ring-primary transition-all" />
+                <input type="number" value={editValues[field]} onChange={e => setEditValues(prev => ({ ...prev, [field]: Number(e.target.value) }))} className="w-full h-11 rounded-xl bg-muted px-4 text-sm font-display outline-hidden focus:ring-2 focus:ring-primary transition-all" />
               </div>
             ))}
           </div>

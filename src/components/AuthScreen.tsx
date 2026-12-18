@@ -64,7 +64,7 @@ const AuthScreen = ({ onLogin, onSignUp }: AuthScreenProps) => {
                     value={username}
                     onChange={e => { setUsername(e.target.value); setError(''); }}
                     placeholder="Username"
-                    className="w-full h-[52px] rounded-2xl glass-surface pl-12 pr-4 text-[15px] text-foreground placeholder:text-muted-foreground/70 outline-none focus:ring-2 focus:ring-primary transition-all"
+                    className="w-full h-[52px] rounded-2xl glass-surface pl-12 pr-4 text-[15px] text-foreground placeholder:text-muted-foreground/70 outline-hidden focus:ring-2 focus:ring-primary transition-all"
                   />
                 </div>
                 <div className="relative">
@@ -74,7 +74,7 @@ const AuthScreen = ({ onLogin, onSignUp }: AuthScreenProps) => {
                     value={password}
                     onChange={e => { setPassword(e.target.value); setError(''); }}
                     placeholder="Password"
-                    className="w-full h-[52px] rounded-2xl glass-surface pl-12 pr-14 text-[15px] text-foreground placeholder:text-muted-foreground/70 outline-none focus:ring-2 focus:ring-primary transition-all"
+                    className="w-full h-[52px] rounded-2xl glass-surface pl-12 pr-14 text-[15px] text-foreground placeholder:text-muted-foreground/70 outline-hidden focus:ring-2 focus:ring-primary transition-all"
                     onKeyDown={e => e.key === 'Enter' && handleLogin()}
                   />
                   <button onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 p-1">
@@ -131,7 +131,7 @@ const AuthScreen = ({ onLogin, onSignUp }: AuthScreenProps) => {
                     value={signupName}
                     onChange={e => setSignupName(e.target.value)}
                     placeholder="Full Name"
-                    className="w-full h-13 rounded-2xl glass-surface pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-primary transition-all"
+                    className="w-full h-13 rounded-2xl glass-surface pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-hidden focus:ring-2 focus:ring-primary transition-all"
                   />
                 </div>
                 <div className="relative">
@@ -141,7 +141,7 @@ const AuthScreen = ({ onLogin, onSignUp }: AuthScreenProps) => {
                     value={signupEmail}
                     onChange={e => setSignupEmail(e.target.value)}
                     placeholder="Email"
-                    className="w-full h-13 rounded-2xl glass-surface pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-primary transition-all"
+                    className="w-full h-13 rounded-2xl glass-surface pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-hidden focus:ring-2 focus:ring-primary transition-all"
                   />
                 </div>
                 <div className="relative">
@@ -151,7 +151,7 @@ const AuthScreen = ({ onLogin, onSignUp }: AuthScreenProps) => {
                     value={signupPassword}
                     onChange={e => setSignupPassword(e.target.value)}
                     placeholder="Password"
-                    className="w-full h-13 rounded-2xl glass-surface pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-primary transition-all"
+                    className="w-full h-13 rounded-2xl glass-surface pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground outline-hidden focus:ring-2 focus:ring-primary transition-all"
                   />
                 </div>
               </div>

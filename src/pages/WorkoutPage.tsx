@@ -114,7 +114,7 @@ const WorkoutPage = ({ selectedDate, onSelectDate, scheduledWorkouts, onSchedule
   const [isGenerating, setIsGenerating] = useState(false);
   const [historyExercise, setHistoryExercise] = useState<{ id: string; name: string } | null>(null);
   const [showPR, setShowPR] = useState(false);
-  const prTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const prTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const existingWorkout = scheduledWorkouts.find(w => w.date === selectedDate && w.confirmed);
   const filtered = exercises.filter(e => e.muscle === selectedGroup);
@@ -184,7 +184,7 @@ const WorkoutPage = ({ selectedDate, onSelectDate, scheduledWorkouts, onSchedule
     // Check for PR on weight change
     if (field === 'weight' && value > 0) {
       const ex = existingWorkout.exercises[exIdx];
-      const currentPR = getExercisePR(exerciseLogs, ex.exerciseId);
+      const currentPR = ex ? getExercisePR(exerciseLogs, ex.exerciseId) : 0;
       if (value > currentPR && currentPR > 0) {
         setShowPR(true);
         if (prTimeoutRef.current) clearTimeout(prTimeoutRef.current);
@@ -286,14 +286,14 @@ const WorkoutPage = ({ selectedDate, onSelectDate, scheduledWorkouts, onSchedule
                         type="number"
                         value={set.weight || ''}
                         onChange={e => updateSetLog(exIdx, setIdx, 'weight', Number(e.target.value))}
-                        className="h-10 rounded-xl bg-muted px-3 text-sm font-display outline-none focus:ring-2 focus:ring-primary transition-all"
+                        className="h-10 rounded-xl bg-muted px-3 text-sm font-display outline-hidden focus:ring-2 focus:ring-primary transition-all"
                         placeholder={lastWt > 0 ? `${lastWt}` : '0'}
                       />
                       <input
                         type="number"
                         value={set.reps || ''}
                         onChange={e => updateSetLog(exIdx, setIdx, 'reps', Number(e.target.value))}
-                        className="h-10 rounded-xl bg-muted px-3 text-sm font-display outline-none focus:ring-2 focus:ring-primary transition-all"
+                        className="h-10 rounded-xl bg-muted px-3 text-sm font-display outline-hidden focus:ring-2 focus:ring-primary transition-all"
                         placeholder="0"
                       />
                       <button onClick={() => toggleSetComplete(exIdx, setIdx)} className={`haptic-press w-8 h-8 rounded-lg flex items-center justify-center transition-all ${set.completed ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>

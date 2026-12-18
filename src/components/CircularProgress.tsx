@@ -22,7 +22,7 @@ const CircularProgress = ({ value, max, size = 200, strokeWidth = 12, label, uni
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="hsl(var(--muted))"
+          stroke="var(--muted)"
           strokeWidth={strokeWidth}
         />
         <circle
@@ -30,7 +30,7 @@ const CircularProgress = ({ value, max, size = 200, strokeWidth = 12, label, uni
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="hsl(var(--primary))"
+          stroke="var(--primary)"
           strokeWidth={strokeWidth}
           strokeDasharray={circumference}
           strokeDashoffset={offset}

@@ -12,10 +12,10 @@ const DateScroller = ({ selectedDate, onSelectDate }: DateScrollerProps) => {
       const d = new Date(today);
       d.setDate(d.getDate() - 7 + i);
       return {
-        date: d.toISOString().split('T')[0],
+        date: d.toISOString().slice(0, 10),
         day: d.toLocaleDateString('en', { weekday: 'short' }),
         num: d.getDate(),
-        isToday: d.toISOString().split('T')[0] === today.toISOString().split('T')[0],
+        isToday: d.toISOString().slice(0, 10) === today.toISOString().slice(0, 10),
       };
     });
   }, []);

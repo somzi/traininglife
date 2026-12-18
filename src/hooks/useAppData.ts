@@ -83,7 +83,7 @@ const defaultProfile: UserProfile = {
   onboarded: false,
 };
 
-export const getTodayStr = () => new Date().toISOString().split('T')[0];
+export const getTodayStr = () => new Date().toISOString().slice(0, 10);
 
 const emptyDailyLog = (date: string): DailyLog => ({
   date,
@@ -138,8 +138,9 @@ export function getExerciseHistory(logs: ExerciseLogEntry[], exerciseId: string,
 // Helper: get the last logged weight for an exercise
 export function getLastWeight(logs: ExerciseLogEntry[], exerciseId: string): number {
   const history = getExerciseHistory(logs, exerciseId, 1);
-  if (history.length === 0) return 0;
-  const bestSet = history[0].sets.reduce((best, s) => s.weight > best.weight ? s : best, { weight: 0, reps: 0 });
+  const latest = history[0];
+  if (!latest) return 0;
+  const bestSet = latest.sets.reduce((best, s) => s.weight > best.weight ? s : best, { weight: 0, reps: 0 });
   return bestSet.weight;
 }
 
@@ -200,7 +201,8 @@ export function useAppData() {
       const newLogs = { ...prev.dailyLogs, [date]: updated };
       const history = [...prev.calorieHistory];
       const idx = history.findIndex(h => h.date === date);
-      if (idx >= 0) history[idx].calories = updated.calories;
+      const existing = idx >= 0 ? history[idx] : undefined;
+      if (existing) existing.calories = updated.calories;
       else if (updated.calories > 0) history.push({ date, calories: updated.calories });
       return { ...prev, dailyLogs: newLogs, calorieHistory: history.slice(-30) };
     });
